@@ -27,7 +27,9 @@ def main() -> None:
     config = load_config()
 
     raw_file = Path(config["data"]["raw_path"]) / "house_prices.csv"
-    processed_file = Path(config["data"]["processed_path"]) / "house_prices_processed.csv"
+    processed_file = (
+        Path(config["data"]["processed_path"]) / "house_prices_processed.csv"
+    )
 
     df = load_raw_data(raw_file)
 

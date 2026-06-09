@@ -20,10 +20,7 @@ def create_features(df: pd.DataFrame) -> pd.DataFrame:
     )
 
     df["TotalPorchSF"] = (
-        df["OpenPorchSF"]
-        + df["EnclosedPorch"]
-        + df["3SsnPorch"]
-        + df["ScreenPorch"]
+        df["OpenPorchSF"] + df["EnclosedPorch"] + df["3SsnPorch"] + df["ScreenPorch"]
     )
 
     df["TotalSF"] = df["TotalBsmtSF"] + df["1stFlrSF"] + df["2ndFlrSF"]
@@ -47,7 +44,9 @@ def save_features(df: pd.DataFrame, output_path: str | Path) -> None:
 def main() -> None:
     config = load_config()
 
-    processed_file = Path(config["data"]["processed_path"]) / "house_prices_processed.csv"
+    processed_file = (
+        Path(config["data"]["processed_path"]) / "house_prices_processed.csv"
+    )
     feature_file = Path(config["data"]["features_path"]) / "house_prices_features.csv"
 
     df = pd.read_csv(processed_file)

@@ -3,7 +3,6 @@ from fastapi import FastAPI
 from api.schemas import PredictionResponse, PropertyInput
 from src.inference.predict import predict_property
 
-
 app = FastAPI(
     title="Property Valuation Engine",
     description="Production-style ML API for property price estimation.",
@@ -13,16 +12,12 @@ app = FastAPI(
 
 @app.get("/")
 def root():
-    return {
-        "message": "Property Valuation Engine API is running."
-    }
+    return {"message": "Property Valuation Engine API is running."}
 
 
 @app.get("/health")
 def health_check():
-    return {
-        "status": "healthy"
-    }
+    return {"status": "healthy"}
 
 
 @app.post("/predict", response_model=PredictionResponse)

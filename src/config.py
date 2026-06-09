@@ -3,7 +3,6 @@ from typing import Any
 
 import yaml
 
-
 ROOT_DIR = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT_DIR / "configs" / "config.yaml"
 

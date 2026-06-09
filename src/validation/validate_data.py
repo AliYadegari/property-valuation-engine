@@ -4,7 +4,6 @@ import pandas as pd
 
 from src.config import load_config
 
-
 REQUIRED_COLUMNS = [
     "Id",
     "SalePrice",
@@ -61,7 +60,9 @@ def validate_data(df: pd.DataFrame) -> None:
 
 def main() -> None:
     config = load_config()
-    processed_file = Path(config["data"]["processed_path"]) / "house_prices_processed.csv"
+    processed_file = (
+        Path(config["data"]["processed_path"]) / "house_prices_processed.csv"
+    )
 
     df = pd.read_csv(processed_file)
     validate_data(df)
