@@ -15,5 +15,5 @@ model:
   test_size: 0.2
 
 mlflow:
-  tracking_uri: mlruns
+  tracking_uri: sqlite:///mlflow.db
   experiment_name: property_valuation_experiments
