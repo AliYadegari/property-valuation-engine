@@ -1,29 +1,35 @@
-
 import mlflow
 import pandas as pd
 
 from src.config import load_config
 
 
-def load_model():
-    config = load_config()
-    mlflow.set_tracking_uri(config["mlflow"]["tracking_uri"])
-
-    model_name = config["model"]["name"]
+def load_registered_model(model_name: str):
     model_uri = f"models:/{model_name}/latest"
-
     return mlflow.pyfunc.load_model(model_uri)
 
 
 def predict_property(input_data: dict) -> dict:
-    model = load_model()
+    config = load_config()
+    mlflow.set_tracking_uri(config["mlflow"]["tracking_uri"])
+
+    base_model_name = config["model"]["name"]
+
+    p10_model = load_registered_model(f"{base_model_name}_p10")
+    p50_model = load_registered_model(f"{base_model_name}_p50")
+    p90_model = load_registered_model(f"{base_model_name}_p90")
 
     df = pd.DataFrame([input_data])
-    prediction = model.predict(df)[0]
+
+    low_estimate = float(p10_model.predict(df)[0])
+    estimated_price = float(p50_model.predict(df)[0])
+    high_estimate = float(p90_model.predict(df)[0])
 
     return {
-        "estimated_price": round(float(prediction), 2),
-        "model": "property_valuation_model",
+        "estimated_price": round(estimated_price, 2),
+        "low_estimate": round(low_estimate, 2),
+        "high_estimate": round(high_estimate, 2),
+        "model": base_model_name,
     }
 
 
@@ -50,5 +56,4 @@ if __name__ == "__main__":
         "MoSold": 2,
     }
 
-    result = predict_property(sample_property)
-    print(result)
+    print(predict_property(sample_property))

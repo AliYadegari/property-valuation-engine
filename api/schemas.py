@@ -25,4 +25,6 @@ class PropertyInput(BaseModel):
 
 class PredictionResponse(BaseModel):
     estimated_price: float
+    low_estimate: float
+    high_estimate: float
     model: str
