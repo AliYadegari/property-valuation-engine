@@ -1,0 +1,19 @@
+project:
+  name: property-valuation-engine
+  version: 0.1.0
+  environment: development
+
+data:
+  raw_path: data/raw
+  processed_path: data/processed
+  features_path: data/features
+
+model:
+  name: property_valuation_model
+  target: SalePrice
+  random_state: 42
+  test_size: 0.2
+
+mlflow:
+  tracking_uri: mlruns
+  experiment_name: property_valuation_experiments
