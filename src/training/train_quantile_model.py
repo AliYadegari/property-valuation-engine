@@ -13,7 +13,6 @@ from sklearn.preprocessing import OneHotEncoder
 
 from src.config import load_config
 
-
 FEATURES = [
     "Neighborhood",
     "OverallQual",
