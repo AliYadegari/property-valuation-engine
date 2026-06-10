@@ -74,7 +74,7 @@ property-valuation-engine/
 ```
 
 ## Setup
-- git clone https://github.com/YOUR_USERNAME/property-valuation-engine.git
+- git clone https://github.com/AliYadegari/property-valuation-engine.git
 - cd property-valuation-engine
 
 - python -m venv .venv
