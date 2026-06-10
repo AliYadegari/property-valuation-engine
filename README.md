@@ -73,14 +73,14 @@ property-valuation-engine/
 
 
 ## Setup
-git clone https://github.com/YOUR_USERNAME/property-valuation-engine.git
-cd property-valuation-engine
+- git clone https://github.com/YOUR_USERNAME/property-valuation-engine.git
+- cd property-valuation-engine
 
-python -m venv .venv
-source .venv/bin/activate   # macOS/Linux
-.venv\Scripts\activate    # Windows
+- python -m venv .venv
+- source .venv/bin/activate   # macOS/Linux
+- .venv\Scripts\activate    # Windows
 
-pip install -r requirements.txt
+- pip install -r requirements.txt
 
 ## Run Pipeline
 1. Ingest Data
@@ -144,11 +144,11 @@ http://127.0.0.1:8000/docs
 ```
 
 ## Docker
-docker compose build
-docker compose up
+- docker compose build
+- docker compose up
 
-FastAPI: http://127.0.0.1:8000/docs
-MLflow:  http://127.0.0.1:5000
+- FastAPI: http://127.0.0.1:8000/docs
+- MLflow:  http://127.0.0.1:5000
 
 ## Monitoring
 python -m monitoring/generate_drift_report.py
@@ -161,25 +161,25 @@ make all-checks
 
 ## CI/CD
 ### GitHub Actions runs:
-Black formatting check
-Ruff linting
-Pytest unit tests
-Current Model
+- Black formatting check
+- Ruff linting
+- Pytest unit tests
+- Current Model
 
 ### The first production model uses:
-LightGBM Regressor
-Engineered property features
-Neighborhood categorical encoding
-MLflow tracking
-Quantile regression for confidence intervals
+- LightGBM Regressor
+- Engineered property features
+- Neighborhood categorical encoding
+- MLflow tracking
+- Quantile regression for confidence intervals
 
 ## Future Improvements
-Add PostgreSQL + PostGIS
-Add geospatial features
-Add OpenStreetMap enrichment
-Add transaction time-based split
-Add model monitoring dashboard
-Add batch prediction pipeline
-Add model deployment stage control
+- Add PostgreSQL + PostGIS
+- Add geospatial features
+- Add OpenStreetMap enrichment
+- Add transaction time-based split
+- Add model monitoring dashboard
+- Add batch prediction pipeline
+- Add model deployment stage control
 Add feature store with Feast
 Add cloud deployment
