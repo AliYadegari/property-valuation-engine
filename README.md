@@ -181,5 +181,5 @@ make all-checks
 - Add model monitoring dashboard
 - Add batch prediction pipeline
 - Add model deployment stage control
-Add feature store with Feast
-Add cloud deployment
+- Add feature store with Feast
+- Add cloud deployment
