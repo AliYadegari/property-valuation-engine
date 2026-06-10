@@ -49,6 +49,7 @@ CI/CD
 ```
 
 ## Repository Structure
+```
 property-valuation-engine/
 ├── api/
 ├── configs/
@@ -70,7 +71,7 @@ property-valuation-engine/
 ├── Makefile
 ├── README.md
 └── requirements.txt
-
+```
 
 ## Setup
 - git clone https://github.com/YOUR_USERNAME/property-valuation-engine.git
